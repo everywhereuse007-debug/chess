@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: arshad-ali-chess
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    disk:
+      name: chess-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_PATH
+        value: /var/data/chess.sqlite3
+      - key: STOCKFISH_PATH
+        value: /usr/games/stockfish
